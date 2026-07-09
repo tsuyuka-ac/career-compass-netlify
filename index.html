@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>キャリア羅針盤 | Accenture Analyst Career Compass</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@400;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+  :root {
+    --bg: #0a0e1a;
+    --surface: #111827;
+    --surface2: #1a2236;
+    --border: #1f2d45;
+    --accent: #4f8ef7;
+    --accent2: #a78bfa;
+    --accent3: #34d399;
+    --accent-warm: #fb923c;
+    --text: #e2e8f0;
+    --text-muted: #64748b;
+    --text-dim: #94a3b8;
+    --gold: #fbbf24;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Noto Sans JP', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.6;
+  }
+
+  /* ── Header ── */
+  .header {
+    background: linear-gradient(135deg, #0a0e1a 0%, #111827 50%, #0f172a 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 20px 32px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .header-logo {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: -0.5px;
+  }
+  .header-sub {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 2px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .header-badge {
+    margin-left: auto;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    color: white;
+    font-size: 11px;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-weight: 600;
+    font-family: 'Space Grotesk', sans-serif;
+  }
+
+  /* ── Nav ── */
+  .nav {
+    display: flex;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+    padding: 0 32px;
+    overflow-x: auto;
+  }
+  .nav-tab {
+    padding: 14px 20px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-muted);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    white-space: nowrap;
+    transition: all 0.2s;
+    user-select: none;
+  }
+  .nav-tab:hover { color: var(--text-dim); }
+  .nav-tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+  /* ── Main ── */
+  .main {
+    padding: 32px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .section { display: none; }
+  .section.active { display: block; }
+
+  /* ── Cards ── */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 20px;
+  }
+  .card-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 16px;
+  }
+
+  /* ── Profile ── */
+  .profile-hero {
+    background: linear-gradient(135deg, var(--surface) 0%, #162033 100%);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 32px;
+    margin-bottom: 24px;
+    position: relative;
+    overflow: hidden;
+  }
+  .profile-hero::before {
+    content: '';
+    position: absolute;
+    top: -50px; right: -50px;
+    width: 200px; height: 200px;
+    background: radial-gradient(circle, rgba(79,142,247,0.08) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .profile-name {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 4px;
+    background: linear-gradient(135deg, var(--text), var(--accent));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .profile-role { font-size: 14px; color: var(--text-muted); margin-bottom: 20px; }
+  .profile-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+  .tag {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 4px 14px;
+    font-size: 12px;
+    color: var(--text-dim);
+  }
+  .tag.accent  { border-color: var(--accent);      color: var(--accent);      background: rgba(79,142,247,0.08); }
+  .tag.purple  { border-color: var(--accent2);     color: var(--accent2);     background: rgba(167,139,250,0.08); }
+  .tag.green   { border-color: var(--accent3);     color: var(--accent3);     background: rgba(52,211,153,0.08); }
+  .tag.warm    { border-color: var(--accent-warm); color: var(--accent-warm); background: rgba(251,146,60,0.08); }
+  .tag.gold    { border-color: var(--gold);        color: var(--gold);        background: rgba(251,191,36,0.08); }
+
+  .profile-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .profile-item label {
+    font-size: 11px; color: var(--text-muted);
+    text-transform: uppercase; letter-spacing: 0.8px;
+    display: block; margin-bottom: 4px;
+  }
+  .profile-item p { font-size: 14px; color: var(--text); }
+
+  .dream-box {
+    background: linear-gradient(135deg, rgba(167,139,250,0.1), rgba(79,142,247,0.1));
+    border: 1px solid rgba(167,139,250,0.3);
+    border-radius: 12px;
+    padding: 20px;
+    margin-top: 20px;
+  }
+  .dream-label {
+    font-size: 11px; color: var(--accent2);
+    text-transform: uppercase; letter-spacing: 1px;
+    margin-bottom: 8px; font-weight: 600;
+  }
+  .dream-box p { font-size: 14px; color: var(--text-dim); line-height: 1.7; }
+
+  /* ── Stats ── */
+  .stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 24px; }
+  .stat-card {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px;
+    text-align: center;
+  }
+  .stat-number {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 28px; font-weight: 700;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .stat-label { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+
+  /* ── Skill map ── */
+  .skill-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .skill-category {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+  }
+  .skill-category-title { font-size: 13px; font-weight: 600; margin-bottom: 14px; }
+  .skill-item { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+  .skill-item-top { display: flex; justify-content: space-between; align-items: center; }
+  .skill-item-name { font-size: 13px; color: var(--text-dim); }
+  .skill-level { font-size: 11px; font-weight: 600; font-family: 'Space Grotesk', sans-serif; }
+  .skill-bar { height: 4px; background: var(--border); border-radius: 4px; overflow: hidden; }
+  .skill-bar-fill { height: 100%; border-radius: 4px; }
+
+  /* ── Roadmap ── */
+  .roadmap-timeline { position: relative; padding-left: 32px; }
+  .roadmap-timeline::before {
+    content: '';
+    position: absolute; left: 10px; top: 0; bottom: 0; width: 2px;
+    background: linear-gradient(to bottom, var(--accent), var(--accent2), var(--accent3));
+    opacity: 0.3;
+  }
+  .roadmap-phase { position: relative; margin-bottom: 32px; }
+  .roadmap-dot {
+    position: absolute; left: -28px; top: 4px;
+    width: 12px; height: 12px;
+    border-radius: 50%; border: 2px solid;
+  }
+  .roadmap-phase-label {
+    font-size: 11px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 1.2px;
+    margin-bottom: 6px;
+    font-family: 'Space Grotesk', sans-serif;
+  }
+  .roadmap-phase-title { font-size: 17px; font-weight: 700; margin-bottom: 10px; }
+  .roadmap-items { display: flex; flex-direction: column; gap: 6px; }
+  .roadmap-item {
+    display: flex; align-items: flex-start; gap: 10px;
+    font-size: 13px; color: var(--text-dim);
+    padding: 8px 12px;
+    background: var(--surface2);
+    border-radius: 8px;
+    border: 1px solid var(--border);
+  }
+  .roadmap-item::before { content: '→'; color: var(--text-muted); flex-shrink: 0; margin-top: 1px; }
+
+  /* ── Log / Coach input ── */
+  .log-input-area {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 20px;
+  }
+  textarea {
+    width: 100%;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text);
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 14px;
+    padding: 14px;
+    resize: vertical;
+    min-height: 120px;
+    outline: none;
+    transition: border-color 0.2s;
+    line-height: 1.7;
+  }
+  textarea:focus { border-color: var(--accent); }
+  textarea::placeholder { color: var(--text-muted); }
+
+  /* ── Buttons ── */
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-size: 14px; font-weight: 600;
+    cursor: pointer; border: none;
+    font-family: 'Noto Sans JP', sans-serif;
+    transition: all 0.2s;
+  }
+  .btn-primary { background: var(--accent); color: white; }
+  .btn-primary:hover:not(:disabled) { background: #6ba3f8; transform: translateY(-1px); }
+  .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+  .btn-secondary {
+    background: var(--surface2); color: var(--text-dim);
+    border: 1px solid var(--border);
+  }
+  .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+  .btn-row { display: flex; gap: 10px; margin-top: 12px; align-items: center; flex-wrap: wrap; }
+
+  /* ── AI response box ── */
+  .ai-response {
+    background: linear-gradient(135deg, #0d1f35, #111827);
+    border: 1px solid rgba(79,142,247,0.3);
+    border-radius: 12px;
+    padding: 24px;
+    margin-top: 16px;
+    display: none;
+  }
+  .ai-response.visible { display: block; }
+  .ai-response-header { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+  .ai-icon {
+    width: 28px; height: 28px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; flex-shrink: 0;
+  }
+  .ai-label { font-size: 12px; font-weight: 600; color: var(--accent); text-transform: uppercase; letter-spacing: 0.8px; }
+  .ai-content { font-size: 14px; color: var(--text-dim); line-height: 1.8; white-space: pre-wrap; }
+  .ai-skill-tags {
+    display: flex; flex-wrap: wrap; gap: 6px;
+    margin-top: 14px; padding-top: 14px;
+    border-top: 1px solid var(--border);
+  }
+
+  /* ── Log list ── */
+  .log-entry {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin-bottom: 12px;
+  }
+  .log-entry-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px; }
+  .log-entry-text { font-size: 13px; color: var(--text-dim); line-height: 1.6; margin-bottom: 10px; }
+  .log-entry-skills { display: flex; flex-wrap: wrap; gap: 6px; }
+
+  /* ── Gap cards ── */
+  .gap-card {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 14px;
+  }
+  .gap-card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .gap-card-title { font-size: 15px; font-weight: 600; }
+  .gap-badge {
+    font-size: 11px; padding: 3px 10px;
+    border-radius: 20px; font-weight: 700;
+    font-family: 'Space Grotesk', sans-serif;
+  }
+  .gap-desc { font-size: 13px; color: var(--text-muted); line-height: 1.6; }
+  .gap-action {
+    font-size: 13px; color: var(--accent);
+    margin-top: 10px; padding-top: 10px;
+    border-top: 1px solid var(--border);
+  }
+
+  /* ── Misc ── */
+  .section-header { margin-bottom: 24px; }
+  .section-title { font-family: 'Noto Serif JP', serif; font-size: 22px; font-weight: 700; margin-bottom: 6px; }
+  .section-desc { font-size: 14px; color: var(--text-muted); }
+  .divider { height: 1px; background: var(--border); margin: 20px 0; }
+
+  .empty-state { text-align: center; padding: 60px 20px; color: var(--text-muted); }
+  .empty-state .empty-icon { font-size: 40px; margin-bottom: 12px; }
+  .empty-state p { font-size: 14px; }
+
+  .success-msg {
+    background: rgba(52,211,153,0.1);
+    border: 1px solid rgba(52,211,153,0.3);
+    color: var(--accent3);
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-size: 13px;
+    margin-top: 10px;
+    display: none;
+  }
+  .success-msg.visible { display: block; }
+
+  /* ── Loading ── */
+  .loading { display: inline-flex; align-items: center; gap: 8px; color: var(--text-muted); font-size: 13px; }
+  .spinner {
+    width: 16px; height: 16px;
+    border: 2px solid var(--border);
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* ── Responsive ── */
+  @media (max-width: 768px) {
+    .main { padding: 16px; }
+    .header { padding: 16px; }
+    .nav { padding: 0 16px; }
+    .profile-grid { grid-template-columns: 1fr; }
+    .skill-grid { grid-template-columns: 1fr; }
+    .stat-row { grid-template-columns: 1fr 1fr; }
+  }
+
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+</style>
+</head>
+<body>
+
+<!-- ════════════ HEADER ════════════ -->
+<div class="header">
+  <div>
+    <div class="header-logo">🧭 キャリア羅針盤</div>
+    <div class="header-sub">Accenture Analyst Career Compass</div>
+  </div>
+  <div class="header-badge">AI Powered</div>
+</div>
+
+<!-- ════════════ NAV ════════════ -->
+<nav class="nav">
+  <div class="nav-tab active" onclick="showTab('profile', this)">📋 プロフィール</div>
+  <div class="nav-tab" onclick="showTab('log', this)">✏️ 業務ログ</div>
+  <div class="nav-tab" onclick="showTab('skillmap', this)">🗺️ スキルマップ</div>
+  <div class="nav-tab" onclick="showTab('roadmap', this)">🚀 ロードマップ</div>
+  <div class="nav-tab" onclick="showTab('coach', this)">🤖 AIコーチ</div>
+</nav>
+
+<div class="main">
+
+  <!-- ════════════ PROFILE ════════════ -->
+  <div id="profile" class="section active">
+    <div class="profile-hero">
+      <div class="profile-name">ビジネスコンサルタント志望</div>
+      <div class="profile-role">Accenture · Business Consulting · Analyst（社会人3年目）</div>
+      <div class="profile-tags">
+        <span class="tag accent">FSプロジェクト参画中</span>
+        <span class="tag purple">モダナイゼーション</span>
+        <span class="tag green">PMO経験</span>
+        <span class="tag warm">エンタメ×IP</span>
+        <span class="tag">前職：エンタメ営業</span>
+      </div>
+      <div class="profile-grid">
+        <div class="profile-item"><label>入社</label><p>2025年11月</p></div>
+        <div class="profile-item"><label>所属部署</label><p>CMT（現在FSプロジェクト出向）</p></div>
+        <div class="profile-item"><label>現在のプロジェクト</label><p>基幹システムモダナイゼーション</p></div>
+        <div class="profile-item"><label>前職専門領域</label><p>IP・エンタメコンテンツ営業・交渉</p></div>
+      </div>
+      <div class="dream-box">
+        <div class="dream-label">🌟 将来のビジョン</div>
+        <p>エンタメ事業会社とコンサルティング会社の橋渡し役として、IPの権利周りの機会損失を減少させ、日本のIPの海外マネタイズを支援する。事業会社出身のリアルな視点を活かし、真のカウンターパートとなる。</p>
+      </div>
+    </div>
+
+    <div class="stat-row">
+      <div class="stat-card">
+        <div class="stat-number" id="log-count">0</div>
+        <div class="stat-label">業務ログ件数</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number" id="skill-count">0</div>
+        <div class="stat-label">習得中スキル数</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">8</div>
+        <div class="stat-label">昇格まであと月数（目安）</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">💡 現在の強み（前職 × 現職）</div>
+      <div class="profile-tags" style="margin-bottom:0">
+        <span class="tag warm">IP・コンテンツビジネス理解</span>
+        <span class="tag warm">交渉・折衝スキル</span>
+        <span class="tag warm">ステークホルダー管理</span>
+        <span class="tag green">PMO基礎</span>
+        <span class="tag green">プロジェクト管理</span>
+        <span class="tag accent">モダナイゼーション現場経験</span>
+        <span class="tag accent">基幹システム刷新の文脈理解</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">⚡ LA AnimeExpo での気づき</div>
+      <p style="font-size:14px;color:var(--text-dim);line-height:1.8;">海外（特に北米）はゲーム・プラットフォーム事業で勢いがある一方、日本はIP至上主義でマネタイズができず機会損失が多い。自分がその橋渡し役になれるという確信を得た体験。このインサイトこそがあなたの競合優位性の源泉。</p>
+    </div>
+  </div>
+
+  <!-- ════════════ LOG ════════════ -->
+  <div id="log" class="section">
+    <div class="section-header">
+      <div class="section-title">業務ログ</div>
+      <div class="section-desc">今日やったことを入力すると、AIがスキルを分析してタグ付けします</div>
+    </div>
+
+    <div class="log-input-area">
+      <textarea id="log-input" placeholder="例：今日はクライアントのシステム移行計画書のレビューを行い、ギャップ分析の資料をPowerPointで作成しました。PMとの定例MTGで進捗報告もしました。"></textarea>
+      <div class="btn-row">
+        <button class="btn btn-primary" id="analyze-btn" onclick="analyzeLog()">🔍 AIで分析する</button>
+        <button class="btn btn-secondary" onclick="clearLogInput()">クリア</button>
+      </div>
+    </div>
+
+    <div class="ai-response" id="log-ai-response">
+      <div class="ai-response-header">
+        <div class="ai-icon">✦</div>
+        <div class="ai-label">AIスキル分析</div>
+      </div>
+      <div class="ai-content" id="log-ai-content"></div>
+      <div class="ai-skill-tags" id="log-ai-tags"></div>
+      <div class="btn-row" style="margin-top:14px;">
+        <button class="btn btn-primary" onclick="saveLog()">📌 ログを保存</button>
+      </div>
+      <div class="success-msg" id="save-success">✅ ログを保存しました！</div>
+    </div>
+
+    <div class="divider"></div>
+    <div class="card-title" style="margin-bottom:16px;">📂 過去のログ</div>
+    <div id="log-list">
+      <div class="empty-state">
+        <div class="empty-icon">📝</div>
+        <p>まだログがありません。<br>今日の業務を入力して記録しましょう。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════════ SKILL MAP ════════════ -->
+  <div id="skillmap" class="section">
+    <div class="section-header">
+      <div class="section-title">スキルマップ</div>
+      <div class="section-desc">アナリスト→コンサルタント昇格に必要なスキルと現在地のギャップ</div>
+    </div>
+
+    <div class="skill-grid">
+      <div class="skill-category">
+        <div class="skill-category-title" style="color:var(--accent)">🔷 コンサルティング基礎スキル</div>
+        <div class="skill-item">
+          <div class="skill-item-top"><span class="skill-item-name">仮説思考・構造化</span><span class="skill-level" style="color:var(--accent-warm)">発展中</span></div>
+          <div class="skill-bar"><div class="skill-bar-fill" style="width:35%;background:linear-gradient(90deg,var(--accent-warm),#fde68a)"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-item-top"><span class="skill-item-name">資料作成（PPT/ロジック）</span><span class="skill-level" style="color:var(--accent-warm)">発展中</span></div>
+          <div class="skill-bar"><div class="skill-bar-fill" style="width:40%;background:linear-gradient(90deg,var(--accent-warm),#fde68a)"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-item-top"><span class="skill-item-name">クライアントコミュニケーション</span><span class="skill-level" style="color:var(--accent3)">強み</span></div>
+          <div class="skill-bar"><div class="skill-bar-fill" style="width:70%;background:linear-gradient(90deg,var(--accent3),#6ee7b7)"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-item-top"><span class="skill-item-name">ファシリテーション</span><span class="skill-level" style="color:var(--accent-warm)">発展中</span></div>
+          <div class="skill-bar"><div class="skill-bar-fill" style="width:30%;background:linear-gradient(90deg,var(--accent-warm),#fde68a)"></div></div>
+        </div>
+      </div>
+
+      <div class="skill-category">
+        <div class="skill-category-title" style="color:var(--accent2)">🔶 PMO・プロジェクト管理</div>
+        <div class="skill-item">
+          <div class="skill-item-top"><span class="skill-item-name">進捗管理・課題管理</span><span class="skill-level" style="color:var(--accent3)">強み</span></div>
+          <div class="skill-bar"><div class="skill-bar-fill" style="width:60%;background:linear-gradient(90deg,var(--accent3),#6ee7b7)"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-item-top"><span class="skill-item-name">WBS作成・スケジュール管理</span><span class="skill-level" style="color:var(--accent-warm)">発展中</span></div>
+          <div class="skill-bar"><div class="skill-bar-fill" style="width:45%;background:linear-gradient(90deg,var(--accent-warm),#fde68a)"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-item-top"><span class="skill-item-name">リスク管理・エスカレーション</span><span class="skill-level" style="color:var(--text-muted)">これから</span></div>
+          <div class="skill-bar"><div class="skill-bar-fill" style="width:20%;background:linear-gradient(90deg,var(--text-muted),var(--text-dim))"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-item-top"><span class="skill-item-name">ベンダーマネジメント</span><span class="skill-level" style="color:var(--text-muted)">これから</span></div>
+          <div class="skill-bar"><div class="skill-bar-fill" style="width:15%;background:linear-gradient(90deg,var(--text-muted),var(--text-dim))"></div></div>
+        </div>
+      </div>
+
+      <div class="skill-category">
+        <div class="skill-category-title" style="color:var(--accent3)">🟢 ITシステム・テクノロジー</div>
+        <div class="skill-item">
+          <div class="skill-item-top"><span class="skill-item-name">モダナイゼーション手法の理解</span><span class="skill-level" style="color:var(--accent-warm)">発展中</span></div>
+          <div class="skill-bar"><div class="skill-bar-fill" style="width:35%;background:linear-gradient(90deg,var(--accent-warm),#fde68a)"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-item-top"><span class="skill-item-name">要件定義・ギャップ分析</span><span class="skill-level" style="color:var(--accent-warm)">発展中</span></div>
+          <div class="skill-bar"><div class="skill-bar-fill" style="width:30%;background:linear-gradient(90deg,var(--accent-warm),#fde68a)"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-item-top"><span class="skill-item-name">FSドメイン知識（金融システム）</span><span class="skill-level" style="color:var(--accent-warm)">発展中</span></div>
+          <div class="skill-bar"><div class="skill-bar-fill" style="width:25%;background:linear-gradient(90deg,var(--accent-warm),#fde68a)"></div></div>
+        </div>
+      </div>
+
+      <div class="skill-category">
+        <div class="skill-category-title" style="color:var(--accent-warm)">🟠 独自強み（エンタメ×IP）</div>
+        <div class="skill-item">
+          <div class="skill-item-top"><span class="skill-item-name">IPビジネス・権利処理の実務</span><span class="skill-level" style="color:var(--gold)">圧倒的強み</span></div>
+          <div class="skill-bar"><div class="skill-bar-fill" style="width:90%;background:linear-gradient(90deg,var(--gold),#fde68a)"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-item-top"><span class="skill-item-name">エンタメ事業会社との折衝</span><span class="skill-level" style="color:var(--gold)">圧倒的強み</span></div>
+          <div class="skill-bar"><div class="skill-bar-fill" style="width:85%;background:linear-gradient(90deg,var(--gold),#fde68a)"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-item-top"><span class="skill-item-name">海外IP市場の動向理解</span><span class="skill-level" style="color:var(--accent3)">強み</span></div>
+          <div class="skill-bar"><div class="skill-bar-fill" style="width:70%;background:linear-gradient(90deg,var(--accent3),#6ee7b7)"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+    <div class="card-title" style="margin-bottom:16px;">🚨 昇格に向けた重点ギャップ</div>
+
+    <div class="gap-card">
+      <div class="gap-card-top">
+        <div class="gap-card-title">仮説思考・So what思考</div>
+        <span class="gap-badge" style="background:rgba(251,146,60,0.15);color:var(--accent-warm);border:1px solid var(--accent-warm)">優先度 HIGH</span>
+      </div>
+      <div class="gap-desc">コンサルタント昇格の核心。事実の羅列ではなく「だから何か」を常に意識したアウトプットが求められる。</div>
+      <div class="gap-action">→ アクション：毎日の業務ログの末尾に「So what:」を1行追加する習慣</div>
+    </div>
+    <div class="gap-card">
+      <div class="gap-card-top">
+        <div class="gap-card-title">提案・イシュー設定力</div>
+        <span class="gap-badge" style="background:rgba(251,146,60,0.15);color:var(--accent-warm);border:1px solid var(--accent-warm)">優先度 HIGH</span>
+      </div>
+      <div class="gap-desc">与えられたタスクをこなすだけでなく、「このプロジェクトの真の課題は何か」を自ら定義して提案できるレベルが昇格基準。</div>
+      <div class="gap-action">→ アクション：週1回、プロジェクトの課題をイシューツリーで整理してメモする</div>
+    </div>
+    <div class="gap-card">
+      <div class="gap-card-top">
+        <div class="gap-card-title">ビジネスドメイン深化（FS×IT）</div>
+        <span class="gap-badge" style="background:rgba(79,142,247,0.15);color:var(--accent);border:1px solid var(--accent)">優先度 MID</span>
+      </div>
+      <div class="gap-desc">金融システムのモダナイゼーションに関する基礎知識を体系的に理解することで、将来CMTに戻った際の差別化につながる。</div>
+      <div class="gap-action">→ アクション：プロジェクトで出てきた技術用語を毎週3つ調べてまとめる</div>
+    </div>
+  </div>
+
+  <!-- ════════════ ROADMAP ════════════ -->
+  <div id="roadmap" class="section">
+    <div class="section-header">
+      <div class="section-title">キャリアロードマップ</div>
+      <div class="section-desc">足元〜将来のビジョン実現までの道筋</div>
+    </div>
+    <div class="roadmap-timeline">
+      <div class="roadmap-phase">
+        <div class="roadmap-dot" style="background:var(--accent);border-color:var(--accent)"></div>
+        <div class="roadmap-phase-label" style="color:var(--accent)">NOW — 2025年11月〜2026年前半</div>
+        <div class="roadmap-phase-title">🔰 フェーズ1：基礎固め・現場で吸収する</div>
+        <div class="roadmap-items">
+          <div class="roadmap-item">PMO業務でプロジェクト管理の型を身につける（WBS、課題管理、議事録の質を高める）</div>
+          <div class="roadmap-item">モダナイゼーション・基幹システム刷新の「なぜやるのか」「どう進めるのか」を構造的に理解する</div>
+          <div class="roadmap-item">毎日の業務ログを記録し、スキルの可視化を習慣化する</div>
+          <div class="roadmap-item">仮説思考の訓練：タスクごとに「So what」を考えるクセをつける</div>
+          <div class="roadmap-item">マネージャー・PMから積極的にフィードバックを求め、昇格基準を明確にする</div>
+        </div>
+      </div>
+      <div class="roadmap-phase">
+        <div class="roadmap-dot" style="background:var(--accent2);border-color:var(--accent2)"></div>
+        <div class="roadmap-phase-label" style="color:var(--accent2)">2026年後半〜2027年</div>
+        <div class="roadmap-phase-title">📈 フェーズ2：コンサルタント昇格・専門性の確立</div>
+        <div class="roadmap-items">
+          <div class="roadmap-item">コンサルタント昇格を実現。提案力・イシュー設定力を武器にする</div>
+          <div class="roadmap-item">CMT（エンタメ・メディア）プロジェクトへの参画機会を模索・アピールする</div>
+          <div class="roadmap-item">エンタメ×ITという自分のユニークな掛け算をストーリーとして語れるようにする</div>
+          <div class="roadmap-item">IPビジネス・コンテンツマネタイズに関連するケーススタディを自主的に研究する</div>
+        </div>
+      </div>
+      <div class="roadmap-phase">
+        <div class="roadmap-dot" style="background:var(--accent3);border-color:var(--accent3)"></div>
+        <div class="roadmap-phase-label" style="color:var(--accent3)">2027年〜2028年</div>
+        <div class="roadmap-phase-title">🎯 フェーズ3：エンタメ×コンサルの橋渡し役へ</div>
+        <div class="roadmap-items">
+          <div class="roadmap-item">CMTでエンタメ・IP関連のプロジェクトをリード（日本のIPの海外展開、マネタイズ戦略）</div>
+          <div class="roadmap-item">事業会社出身×コンサル経験という唯一無二のポジションを確立</div>
+          <div class="roadmap-item">AnimeExpoなどの海外イベント参加を業務として位置づけ、マーケットインテリジェンスを提供</div>
+          <div class="roadmap-item">IPの権利周りの機会損失を具体的な数値で示す提案を作れるレベルになる</div>
+        </div>
+      </div>
+      <div class="roadmap-phase">
+        <div class="roadmap-dot" style="background:var(--gold);border-color:var(--gold)"></div>
+        <div class="roadmap-phase-label" style="color:var(--gold)">2029年〜（長期ビジョン）</div>
+        <div class="roadmap-phase-title">🌟 フェーズ4：日本IPの世界展開を変える存在に</div>
+        <div class="roadmap-items">
+          <div class="roadmap-item">エンタメ事業会社とコンサルティング会社の真の橋渡しとなるプロジェクトを主導</div>
+          <div class="roadmap-item">日本IPのグローバルマネタイズ戦略の専門家として業界内で認知される</div>
+          <div class="roadmap-item">選択肢を最大化した上で、自分が最もインパクトを出せる舞台を選ぶ</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════════ AI COACH ════════════ -->
+  <div id="coach" class="section">
+    <div class="section-header">
+      <div class="section-title">AIコーチ</div>
+      <div class="section-desc">悩みや状況を相談すると、あなたのキャリア文脈に合わせたアドバイスをします</div>
+    </div>
+
+    <div class="log-input-area">
+      <textarea id="coach-input" placeholder="例：今日のMTGでマネージャーから「アウトプットがタスクをこなしているだけ」と言われました。どう改善すればいいですか？&#10;&#10;または：次にどんなスキルを優先して磨くべきか迷っています。"></textarea>
+      <div class="btn-row">
+        <button class="btn btn-primary" id="coach-btn" onclick="askCoach()">💬 相談する</button>
+        <button class="btn btn-secondary" onclick="document.getElementById('coach-input').value=''">クリア</button>
+      </div>
+    </div>
+
+    <div class="ai-response" id="coach-ai-response">
+      <div class="ai-response-header">
+        <div class="ai-icon">✦</div>
+        <div class="ai-label">AIコーチングアドバイス</div>
+      </div>
+      <div class="ai-content" id="coach-ai-content"></div>
+    </div>
+
+    <div class="divider"></div>
+    <div class="card-title" style="margin-bottom:16px;">💡 おすすめの相談テーマ</div>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;">
+      <button class="btn btn-secondary" onclick="setCoachPrompt('アナリストからコンサルタントに昇格するために、今の自分に一番欠けているものは何ですか？')">昇格に向けた課題</button>
+      <button class="btn btn-secondary" onclick="setCoachPrompt('FSプロジェクトでの経験を、将来のエンタメ×IPコンサルにどう活かせますか？')">現職×将来の繋げ方</button>
+      <button class="btn btn-secondary" onclick="setCoachPrompt('今週の業務で仮説思考を鍛えるにはどうすればいいですか？具体的な練習方法を教えてください。')">仮説思考の鍛え方</button>
+      <button class="btn btn-secondary" onclick="setCoachPrompt('CMTに戻るためのアピール方法と、戻るべきタイミングはいつ頃が良いですか？')">CMT復帰の戦略</button>
+      <button class="btn btn-secondary" onclick="setCoachPrompt('日本のIPの海外マネタイズ課題について、コンサルタントとして提案できるようになるには何を学べばいいですか？')">IP×コンサル学習</button>
+    </div>
+  </div>
+
+</div><!-- /main -->
+
+<script>
+  // ── State (in-memory) ──
+  const state = { logs: [], currentAnalysis: null };
+
+  // APIエンドポイント：Vercel Serverless Function を経由
+  const API_ENDPOINT = '/api/chat';
+
+  // ── Tab ──
+  function showTab(id, el) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    el.classList.add('active');
+    if (id === 'log') renderLogs();
+    updateStats();
+  }
+
+  function updateStats() {
+    document.getElementById('log-count').textContent = state.logs.length;
+    const skillSet = new Set();
+    state.logs.forEach(l => (l.skills || []).forEach(s => skillSet.add(s)));
+    document.getElementById('skill-count').textContent = skillSet.size;
+  }
+
+  // ── Log input ──
+  function clearLogInput() {
+    document.getElementById('log-input').value = '';
+    document.getElementById('log-ai-response').classList.remove('visible');
+    document.getElementById('save-success').classList.remove('visible');
+    state.currentAnalysis = null;
+  }
+
+  async function callAPI(system, userMessage) {
+    const res = await fetch(API_ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        system,
+        messages: [{ role: 'user', content: userMessage }],
+        max_tokens: 1000
+      })
+    });
+    const data = await res.json();
+    if (data.error) throw new Error(data.error.message || data.error);
+    return data.content.map(i => i.text || '').join('');
+  }
+
+  async function analyzeLog() {
+    const text = document.getElementById('log-input').value.trim();
+    if (!text) return;
+
+    const btn = document.getElementById('analyze-btn');
+    btn.disabled = true;
+    btn.innerHTML = '<span class="loading"><span class="spinner"></span> 分析中...</span>';
+
+    const responseEl = document.getElementById('log-ai-response');
+    const contentEl  = document.getElementById('log-ai-content');
+    const tagsEl     = document.getElementById('log-ai-tags');
+
+    responseEl.classList.add('visible');
+    contentEl.textContent = '分析中...';
+    tagsEl.innerHTML = '';
+
+    const system = `あなたはアクセンチュアのシニアコンサルタントとして、若手アナリストのキャリア支援をしています。
+
+対象者：社会人3年目、2025年11月アクセンチュア入社。CMT所属でFSのモダナイゼーションPJに参画中。
+前職：IPエンタメコンテンツ営業・交渉。将来の夢：エンタメ×コンサルの橋渡し役、日本IPの海外マネタイズ支援。
+
+業務ログを分析し、以下を回答してください：
+1. 身についているスキル（3〜5個）
+2. アナリスト→コンサルタント昇格の観点からの短評（2〜3文）
+3. 将来のビジョン（エンタメ×IP）との繋がり
+4. 明日へのアクション提案（1〜2個）
+
+最後に必ず次の形式でスキルを列挙してください：
+SKILLS: スキル1,スキル2,スキル3`;
+
+    try {
+      const fullText = await callAPI(system, `今日の業務内容：\n${text}`);
+      const skillsMatch = fullText.match(/SKILLS:\s*(.+)/);
+      const skills  = skillsMatch ? skillsMatch[1].split(',').map(s => s.trim()).filter(Boolean) : [];
+      const cleanText = fullText.replace(/SKILLS:.+/, '').trim();
+
+      contentEl.textContent = cleanText;
+      tagsEl.innerHTML = skills.map(s => `<span class="tag accent">${s}</span>`).join('');
+      state.currentAnalysis = { text, analysis: cleanText, skills };
+    } catch (e) {
+      contentEl.textContent = `エラー: ${e.message}`;
+    }
+
+    btn.disabled = false;
+    btn.innerHTML = '🔍 AIで分析する';
+  }
+
+  function saveLog() {
+    if (!state.currentAnalysis) return;
+    const now = new Date();
+    const dateStr = now.toLocaleDateString('ja-JP', { year: 'numeric', month: '2-digit', day: '2-digit' });
+    state.logs.unshift({ date: dateStr, ...state.currentAnalysis });
+    updateStats();
+    renderLogs();
+    const msg = document.getElementById('save-success');
+    msg.classList.add('visible');
+    setTimeout(() => msg.classList.remove('visible'), 3000);
+  }
+
+  function renderLogs() {
+    const list = document.getElementById('log-list');
+    if (!state.logs.length) {
+      list.innerHTML = '<div class="empty-state"><div class="empty-icon">📝</div><p>まだログがありません。<br>今日の業務を入力して記録しましょう。</p></div>';
+      return;
+    }
+    list.innerHTML = state.logs.map((log, i) => `
+      <div class="log-entry">
+        <div class="log-entry-header">
+          <div style="font-size:14px;font-weight:600;color:var(--text)">${log.date}</div>
+          <button onclick="deleteLog(${i})" style="background:none;border:none;color:var(--text-muted);cursor:pointer;font-size:18px;">×</button>
+        </div>
+        <div class="log-entry-text">${log.text}</div>
+        <div class="log-entry-skills">${(log.skills || []).map(s => `<span class="tag accent">${s}</span>`).join('')}</div>
+      </div>
+    `).join('');
+  }
+
+  function deleteLog(i) {
+    state.logs.splice(i, 1);
+    updateStats();
+    renderLogs();
+  }
+
+  // ── Coach ──
+  function setCoachPrompt(text) {
+    document.getElementById('coach-input').value = text;
+    document.getElementById('coach-input').focus();
+  }
+
+  async function askCoach() {
+    const text = document.getElementById('coach-input').value.trim();
+    if (!text) return;
+
+    const btn = document.getElementById('coach-btn');
+    btn.disabled = true;
+    btn.innerHTML = '<span class="loading"><span class="spinner"></span> 考え中...</span>';
+
+    const responseEl = document.getElementById('coach-ai-response');
+    const contentEl  = document.getElementById('coach-ai-content');
+    responseEl.classList.add('visible');
+    contentEl.textContent = '回答を生成中...';
+
+    const recentLogs = state.logs.slice(0, 5).map(l => `・${l.date}: ${l.text.slice(0, 100)}`).join('\n');
+
+    const system = `あなたはアクセンチュアのシニアコンサルタントで、若手アナリストの専属メンターです。
+
+【相談者プロフィール】
+- 社会人3年目、2025年11月アクセンチュア入社（入社約8ヶ月）
+- CMT所属、現在FSの基幹システムモダナイゼーションPJに参画
+- 前職：IPエンタメコンテンツの営業・交渉（約2年）
+- 強み：IP・コンテンツビジネスの実務経験、折衝力、ステークホルダー管理
+- 課題：仮説思考、提案力、ITシステムの技術理解
+- 将来のビジョン：エンタメ×コンサルの橋渡し役、日本IPの海外マネタイズ支援
+- LA AnimeExpoに参加し、日本IPの海外展開への問題意識を強く持っている
+
+【直近の業務ログ】
+${recentLogs || '（まだログなし）'}
+
+具体的で実践的なアドバイスを、この人のキャリア文脈に合わせてください。
+明日から使える具体的なアクションを含め、温かみがありながらもプロとして率直に伝えてください。`;
+
+    try {
+      const result = await callAPI(system, text);
+      contentEl.textContent = result;
+    } catch (e) {
+      contentEl.textContent = `エラー: ${e.message}`;
+    }
+
+    btn.disabled = false;
+    btn.innerHTML = '💬 相談する';
+  }
+
+  // Init
+  updateStats();
+  renderLogs();
+</script>
+</body>
+</html>
